@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Invitation 💖</title>
+
+<style>
+:root{
+  --rose:#ff5d8f;
+  --blush:#ffe5ec;
+  --wine:#9d174d;
+  --cream:#fff1f5;
+}
+
+/* 🌸 BACKGROUND */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  background: linear-gradient(-45deg,#ffe5ec,#fbcfe8,#fda4af,#fecdd3);
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.hidden{display:none}
+
+/* 💌 CARD + LOCK */
+.lock,.card{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  max-width:420px;
+  box-shadow:0 25px 60px rgba(157,23,77,.25);
+  animation:fadeUp 1.2s ease;
+  transition:transform .3s,box-shadow .3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 70px rgba(157,23,77,.35);
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:none}
+}
+
+h1,h2,h3{color:var(--wine)}
+
+input{
+  padding:12px;
+  width:80%;
+  border-radius:25px;
+  border:1px solid #fbcfe8;
+  text-align:center;
+  font-size:1em;
+}
+
+/* 💖 BUTTONS */
+button{
+  padding:12px 30px;
+  border-radius:30px;
+  border:none;
+  font-size:1em;
+  margin:10px;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.yes{
+  background:linear-gradient(135deg,var(--rose),#fb7185);
+  color:white;
+  box-shadow:0 10px 25px rgba(255,93,143,.5);
+}
+
+.yes:hover{
+  transform:scale(1.08);
+  box-shadow:0 15px 35px rgba(255,93,143,.7);
+}
+
+.yes:active{transform:scale(.95)}
+
+.no{
+  background:#f3f4f6;
+  color:#9ca3af;
+  pointer-events:none;
+  opacity:.6;
+}
+
+/* ❤️ HEART */
+.heart{
+  font-size:64px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+/* 🖼️ PHOTOS */
+.photos{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:18px 0;
+}
+.photos img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  transition:transform .3s;
+}
+.photos img:hover{transform:scale(1.05)}
+
+/* 💌 INVITATION */
+.invite{
+  background:linear-gradient(135deg,#fff1f5,#ffe4e6);
+  border-radius:20px;
+  padding:18px;
+  margin:18px 0;
+  box-shadow:0 12px 30px rgba(157,23,77,.15);
+  text-align:left;
+}
+
+.invite h3{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.invite p{
+  margin:6px 0;
+  font-size:.95em;
+  color:#4b5563;
+}
+
+.invite span{
+  font-weight:600;
+  color:#9d174d;
+}
+
+/* 💌 MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+.letter{
+  background:var(--cream);
+  padding:30px;
+  border-radius:25px;
+  max-width:380px;
+  text-align:center;
+  animation:pop .4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* 🎉 HEART CONFETTI */
+.confetti{
+  position:fixed;
+  width:12px;
+  height:12px;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD LOCK -->
+<div class="lock" id="lockScreen">
+  <h2>🔐 Enter our anniversary</h2>
+  <p>(MMDDYY)</p>
+  <input type="password" id="pass">
+  <br>
+  <button class="yes" onclick="unlock()">Unlock 💖</button>
+  <p id="error" style="color:#dc2626"></p>
+</div>
+
+<!-- 💘 MAIN CARD -->
+<div class="card hidden" id="mainCard">
+  <h1>My Loves, Julienne! 💕</h1>
+  <div class="heart">❤️</div>
+
+  <div class="photos">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+  </div>
+
+  <!-- 💌 FORMAL INVITATION -->
+  <div class="invite">
+    <h3>You’re Invited 💌</h3>
+    <p>To a <span>Valentine’s Date</span> with me</p>
+    <p>📅 <span>Date:</span> February 14, 2026</p>
+    <p>🕰️ <span>Time:</span> 7:00 PM</p>
+    <p>📍 <span>Venue:</span> Dinner sa bahay</p>
+    <p>💖 <span>Plan:</span> Good food, long talks, unforgettable memories, and watch movie</p>
+  </div>
+
+  <p>Will you be my Valentine?</p>
+
+  <button class="yes" onclick="yesClick()">Yes 💖</button>
+  <button class="no">No 🙈</button>
+
+  <p style="font-size:.9em;color:#6b7280">— Your Lover, Reiley!</p>
+</div>
+
+<!-- 💌 LOVE LETTER -->
+<div class="modal" id="letterModal">
+  <div class="letter">
+    <h2>My Love 💌</h2>
+    <p>
+      Loving you is my favorite thing.
+      Thank you for choosing me every day.
+      I promise to choose you—always.
+    </p>
+    <button class="yes" onclick="closeLetter()">Close 💕</button>
+  </div>
+</div>
+
+<script>
+const ANNIVERSARY="062723"; // CHANGE THIS
+
+function unlock(){
+  const v=document.getElementById("pass").value;
+  if(v===ANNIVERSARY){
+    lockScreen.style.display="none";
+    mainCard.classList.remove("hidden");
+  }else{
+    error.textContent="Wrong date 😅";
+  }
+}
+
+function yesClick(){
+  explodeConfetti();
+  letterModal.style.display="flex";
+}
+
+function closeLetter(){
+  letterModal.style.display="none";
+}
+
+/* 🎉 CONFETTI EXPLOSION */
+function explodeConfetti(){
+  const btn=document.querySelector(".yes");
+  const r=btn.getBoundingClientRect();
+  const x0=r.left+r.width/2;
+  const y0=r.top+r.height/2;
+
+  for(let i=0;i<160;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=x0+"px";
+    c.style.top=y0+"px";
+    c.style.background=`hsl(${Math.random()*360},100%,65%)`;
+
+    const angle=Math.random()*Math.PI*2;
+    const dist=Math.random()*260+60;
+    c.style.setProperty("--x",Math.cos(angle)*dist+"px");
+    c.style.setProperty("--y",Math.sin(angle)*dist+"px");
+
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>
